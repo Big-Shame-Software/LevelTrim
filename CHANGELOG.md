@@ -17,7 +17,7 @@ The first version we're willing to show anyone, source only. The list of known i
 - An app icon with light, dark and tinted appearances, and an About window.
 
 ### Known issues
-- Not a sample-exact copy of the Levelator. It was compared on two recordings and one blind listening test with one listener.
+- Leveling is our own and has been compared with the Levelator on only two recordings and in one blind listening test with one listener.
 - The silence threshold is an amplitude threshold, so a quiet speaker's word endings below −20 dB can make a pause of about 0.85 seconds count as long. Lower the threshold to keep those pauses.
 - Metadata and artwork are not copied to the new file.
 - No presets, Shortcuts support or command-line tool. Files are processed one at a time.

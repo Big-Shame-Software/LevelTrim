@@ -8,7 +8,7 @@
 
 LevelTrim is a native macOS app that evens out the loudness of a spoken-word recording and, if you ask, shortens its long pauses, entirely on your Mac.
 
-The Levelator was a free tool that made conversations sound even, and it was discontinued. Audacity's Truncate Silence handles the pauses. We wanted both in one window, which turned out to be much easier to want than to build. It's an early version, published as source only with no prebuilt download, so you'll need macOS 27 and Xcode 27 to build it.
+LevelTrim is inspired by The Levelator, a free tool that made conversations sound even until it was discontinued. Audacity's Truncate Silence handles the pauses. We wanted both in one window, which turned out to be much easier to want than to build. It's an early version, published as source only with no prebuilt download, so you'll need macOS 27 and Xcode 27 to build it.
 
 <p align="center"><img src=".github/screenshot-main.png" alt="The LevelTrim window: a pixel record above Drop audio here, the Processing picker, the Export picker, Add files and Process buttons" width="640"></p>
 
@@ -25,7 +25,7 @@ The Levelator was a free tool that made conversations sound even, and it was dis
 
 ## What it doesn't do yet
 
-- It isn't a sample-exact copy of the Levelator. On two real 57-minute conversation recordings the output is close to the Levelator's: the waveform correlation is about 0.99, and the overall level is within 0.04 dB. Its noise gate and its reduction of loud passages are still approximations of the original's. One listener took one blind test, on 10 clips of 20 seconds from those two recordings, and heard no difference between LevelTrim and Levelator 3.0.5. Two recordings of the same kind of session and one pair of ears don't prove it will match on yours.
+- Its leveling is our own and won't match the Levelator's sample for sample. On two real 57-minute conversation recordings it measured close: the waveform correlation is about 0.99, and the overall level is within 0.04 dB. Its noise gate and its reduction of loud passages are still approximations of the original's. One listener took one blind test, on 10 clips of 20 seconds from those two recordings, and heard no difference between LevelTrim and Levelator 3.0.5. Two recordings of the same kind of session and one pair of ears don't prove it will match on yours.
 - The truncation threshold is an amplitude threshold, so it can't tell a quiet word ending from silence. In testing, a quiet speaker's 0.85 second pause was cut because the ends of their words fell below −20 dB, which made the measured silence 0.94 seconds. Audacity does the same at that threshold. Lower the **Threshold (dB)** in Settings if you want those pauses kept.
 - Truncation was compared with Levelator followed by Audacity 3.7.8 on one synthetic speech sample and one 3-minute excerpt of a real recording. The same pauses were cut (12 of 12 and 40 of 40), and pause edges differed by a median of 0 ms and at most 24 ms. Output lengths differed by under 60 ms. It hasn't been compared beyond that.
 - Metadata and artwork are not carried over to the new file. Output is always 24-bit, whatever the original's bit depth.

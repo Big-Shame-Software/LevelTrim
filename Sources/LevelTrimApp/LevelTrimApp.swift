@@ -205,7 +205,7 @@ struct MainView: View {
                         .disabled(!model.jobs.contains(where: { $0.result == nil }))
                 }
             }
-            Text("Originals are preserved · Levelator-style leveling, compatibility not yet verified")
+            Text("Originals are never changed · Each result is saved as a new file")
                 .font(.caption2).foregroundStyle(.secondary)
         }
         .padding(24).frame(minWidth: 560, minHeight: 440)
