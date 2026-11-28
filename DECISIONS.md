@@ -96,3 +96,20 @@ Made by: lead (Opus)
 **Consequences.** The Levelator outputs exist only on this Mac until the owner decides to commit them. Settings saved under the old bundle ID are not carried over. That is acceptable before any release.
 
 **Verified.** `bss-check.sh` clean apart from "no project file" and "no origin remote" warnings; built app's plist lints and reports the new bundle ID; 14 tests pass.
+
+## D-0006 — Minimum system is macOS 27
+
+Date: 2026-11-28
+Status: Implemented
+Approval: User-approved
+Made by: user
+
+**Decision.** The deployment target goes from macOS 14 to macOS 27. That covers `Package.swift`, the comparison runner package, `LSMinimumSystemVersion` in `Scripts/build-app.sh`, and the README requirement.
+
+**Why.** It lets the code use current APIs without availability checks, for example `AVAudioFile.close()` (macOS 15+), and the cleanup planned after an outside framework audit.
+
+**Alternatives.** Stay on macOS 14 and guard newer calls with `#available`.
+
+**Consequences.** The app no longer runs on macOS 14–26. Building it needs the macOS 27 SDK (Xcode 27).
+
+**Verified.** Clean debug build with tests, no warnings, on Xcode 27.2 / Swift 6.4.2. 14 tests pass. The comparison runner builds.

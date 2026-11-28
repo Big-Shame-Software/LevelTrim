@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "LevelTrim",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("27.0")],
     products: [.library(name: "LevelTrimCore", targets: ["LevelTrimCore"]),
                .executable(name: "LevelTrim", targets: ["LevelTrimApp"])],
     targets: [.target(name: "LevelTrimCore"),

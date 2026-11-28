@@ -6,7 +6,7 @@ Drop audio files, choose an uncompressed/lossless output format, and click Proce
 
 ## Build locally
 
-Requires macOS 14 or later and Xcode with Swift 6 or later. No third-party runtime dependencies.
+Requires macOS 27 or later and Xcode 27 (Swift 6.4) or later. No third-party runtime dependencies.
 
 ```sh
 zsh Scripts/build-app.sh
@@ -23,7 +23,7 @@ Import uses Apple's native audio decoder. WAV, AIFF, CAF, MP3, AAC/M4A, ALAC, an
 
 Export: 24-bit WAV, AIFF, FLAC, or Apple Lossless/M4A, retaining sample rate and channel count. Metadata/artwork preservation is not implemented.
 
-**The leveler is an independent implementation. Since 2026-11-27 it follows the recovered region rules of the historical engine and measures closer to it on one real recording, but exact Levelator and Audacity compatibility has not been verified.** The research notes distinguish traced historical behavior from implementation choices.
+**The leveler is an independent implementation. Since 2026-11-27 it follows the recovered region rules of the historical engine and measures closer to it on two real recordings, but exact Levelator and Audacity compatibility has not been verified.** The research notes distinguish traced historical behavior from implementation choices.
 
 - [Current requirements](Documentation/ProductRequirements.md)
 - [Levelator research](Documentation/LevelatorBinaryInspection.md)

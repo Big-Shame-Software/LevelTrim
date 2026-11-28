@@ -5,7 +5,7 @@ import PackageDescription
 // Depends on the repo package by relative path, so it works from any checkout.
 let package = Package(
     name: "LevelRunner",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("27.0")],
     dependencies: [
         .package(path: "../../..")
     ],
