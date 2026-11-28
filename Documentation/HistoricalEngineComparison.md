@@ -142,8 +142,12 @@ The remaining overall offset came from the final normalizer. It predicted loudne
 - The overall level offset was removed on 2026-11-28 (D-0004); gated level is now within 0.04 dB of the reference on both recordings.
 - Gate threshold and timing, and the release behavior of the reduction stage, are still approximations.
 - The evidence is two real recordings, both from the same kind of session.
-- No listening test has been done; all figures are measurements, not quality judgments.
+- One listener (the owner) has done one blind A/B test, described below. The other figures are measurements, not quality judgments.
+
+### Blind listening test (2026-11-28)
+
+The owner compared Levelator 3.0.5 with the current LevelTrim on 10 clips of 20 seconds, six from recording 1 and four from recording 2. The clips were chosen by measurement: the two spans that were 4-5 dB off before the fix, the passages where the engines still differed most, the largest source loudness jumps, and ordinary passages. A and B were shuffled per clip, the clips were cut straight from the outputs with no gain change, and the page did not show why each clip was chosen. Result: the owner heard no difference on any clip. This is one listener, on headphones, with two recordings of the same kind of session.
 
 ### Next implementation work
 
-Calibrate the gate threshold and timing, and the reduction-stage release, and repeat the comparison on additional recordings. Then add listening comparisons before making any compatibility claim. Changing only the overall output gain would not address the gate and release differences.
+Calibrate the gate threshold and timing, and the reduction-stage release, and repeat the comparison on additional recordings. Broader listening comparisons (more listeners, other microphones and rooms) are still needed before any compatibility claim. Changing only the overall output gain would not address the gate and release differences.
