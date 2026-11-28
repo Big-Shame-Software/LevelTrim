@@ -219,10 +219,11 @@ Source: bss-release SKILL.md §B.8
 The identity gate passes with no findings (source, settings, git, built app).
 Source: bss-release SKILL.md §B.9
 
-## [task] rel-push: Owner approved the push; gh user is big-shame-bot {status: open, area: Release, tags: release, opened: 2026-11-28}
+## [task] rel-push: Owner approved the push; gh user is big-shame-bot {status: done, area: Release, tags: release, opened: 2026-11-28, closed: 2026-11-28}
 Public action: ask first.
 Owner approval required.
 Source: bss-release SKILL.md §B.10
+Done: owner approved the push on 2026-11-28; pushed as big-shame-bot to Big-Shame-Software/LevelTrim with tag v0.1.0.
 
 ## [task] rel-org: Org profile updated if the app list changed {status: open, area: Release, tags: release, opened: 2026-11-28}
 BigShame/org-profile, gated too.
