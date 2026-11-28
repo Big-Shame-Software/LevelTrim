@@ -15,7 +15,7 @@ let labels = ["SRC", "REF", "CAND"]
 
 func openFile(_ path: String) -> AVAudioFile {
     do {
-        return try AVAudioFile(forReading: URL(fileURLWithPath: path))
+        return try AVAudioFile(forReading: URL(filePath: path))
     } catch {
         fail("failed to open \(path): \(error)")
     }

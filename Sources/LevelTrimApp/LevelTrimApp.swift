@@ -4,7 +4,7 @@ import LevelTrimCore
 
 @main
 struct LevelTrimApp: App {
-    @StateObject private var model = AppModel()
+    @State private var model = AppModel()
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     var body: some Scene {
         WindowGroup {
@@ -32,17 +32,18 @@ struct Job: Identifiable {
 }
 
 @MainActor
-final class AppModel: ObservableObject {
-    @Published var settings: ProcessingSettings {
+@Observable
+final class AppModel {
+    var settings: ProcessingSettings {
         didSet { if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "processingSettings") } }
     }
-    @Published var jobs: [Job] = []
-    @Published var busy = false
-    @Published var progress = 0.0
-    @Published var stage = "Ready"
-    @Published var outputDirectory: URL?
-    private var worker: Task<ProcessingResult, Error>?
-    private var runner: Task<Void, Never>?
+    var jobs: [Job] = []
+    var busy = false
+    var progress = 0.0
+    var stage = "Ready"
+    var outputDirectory: URL?
+    @ObservationIgnored private var worker: Task<ProcessingResult, Error>?
+    @ObservationIgnored private var runner: Task<Void, Never>?
 
     init() {
         settings = UserDefaults.standard.data(forKey: "processingSettings")
@@ -127,7 +128,7 @@ final class AppModel: ObservableObject {
 }
 
 struct MainView: View {
-    @ObservedObject var model: AppModel
+    @Bindable var model: AppModel
     @State private var targeted = false
     var body: some View {
         VStack(spacing: 18) {
@@ -212,7 +213,7 @@ struct MainView: View {
 }
 
 struct PreferencesView: View {
-    @ObservedObject var model: AppModel
+    @Bindable var model: AppModel
     var body: some View {
         Form {
             Section("Truncate silence") {

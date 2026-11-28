@@ -5,7 +5,7 @@ import AudioToolbox
 @testable import LevelTrimCore
 
 private func temporaryFolder() throws -> URL {
-    let url = FileManager.default.temporaryDirectory.appendingPathComponent("LevelTrimTest-\(UUID().uuidString)")
+    let url = FileManager.default.temporaryDirectory.appending(path: "LevelTrimTest-\(UUID().uuidString)", directoryHint: .isDirectory)
     try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
     return url
 }
@@ -77,7 +77,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func bothModesPreserveOrShortenSilenceWithoutChangingOriginal() throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("silence.wav")
+    let input = folder.appending(path: "silence.wav")
     try makeAudio(input, channels: 2, seconds: 3) { _, _ in 0 }
     let original = try Data(contentsOf: input)
     var settings = ProcessingSettings()
@@ -102,7 +102,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test(arguments: OutputFormat.allCases) func nativeExportRoundTrip(format: OutputFormat) throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("tone.wav")
+    let input = folder.appending(path: "tone.wav")
     try makeAudio(input, rate: 44100, channels: 2, seconds: 1) { frame, channel in
         Float(0.1 * sin(2 * .pi * Double(200 + channel * 100) * Double(frame) / 44100))
     }
@@ -127,7 +127,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func steadyToneFarBelowMeanIsNotRaisedLikeLevelator() throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("uneven.wav")
+    let input = folder.appending(path: "uneven.wav")
     try makeAudio(input, seconds: 18) { frame, _ in
         let t = Double(frame) / 48000
         let gain = t < 8 ? 0.02 : t < 10 ? 0 : 0.3
@@ -150,7 +150,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func quietSpeechLikeSpeakerIsLeveled() throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("speakers.wav")
+    let input = folder.appending(path: "speakers.wav")
     // 30 s quiet speaker, 30 s loud speaker. Syllables of 200 ms with 80 ms
     // gaps and a 600 ms pause every 3 s; harmonic tone so it is not a pure sine.
     try makeAudio(input, seconds: 60) { frame, _ in
@@ -178,7 +178,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func cancellationLeavesNoOutput() async throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("input.wav")
+    let input = folder.appending(path: "input.wav")
     try makeAudio(input, seconds: 1) { _, _ in 0 }
     let task = Task.detached {
         withUnsafeCurrentTask { $0?.cancel() }
@@ -192,7 +192,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func silenceTruncationPreservesRetainedAudioAwayFromSplice() throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("pause.wav")
+    let input = folder.appending(path: "pause.wav")
     try makeAudio(input, channels: 2, seconds: 6) { frame, channel in
         let t = Double(frame) / 48000
         return t >= 1.5 && t < 4.5 ? 0 : Float(0.2 * (channel == 0 ? 1 : 0.5) * sin(2 * .pi * 200 * t))
@@ -221,7 +221,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func justLevelIgnoresInvalidTruncationSettings() throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("tone.wav")
+    let input = folder.appending(path: "tone.wav")
     try makeAudio(input, seconds: 0.1) { frame, _ in Float(0.1 * sin(Double(frame) * 0.1)) }
     var settings = ProcessingSettings(); settings.mode = .level
     settings.silence.minimumDuration = -1
@@ -232,7 +232,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func nativeAACInputDecodesToLosslessOutput() throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("compressed.m4a")
+    let input = folder.appending(path: "compressed.m4a")
     let format = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1)!
     do {
         let file = try AVAudioFile(forWriting: input, settings: [AVFormatIDKey: kAudioFormatMPEG4AAC,
@@ -253,7 +253,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func cancellationDuringExportRemovesPartialFile() async throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("input.wav")
+    let input = folder.appending(path: "input.wav")
     try makeAudio(input, seconds: 2) { frame, _ in Float(0.1 * sin(Double(frame) * 0.1)) }
     let task = Task.detached {
         var settings = ProcessingSettings(); settings.mode = .level
@@ -310,7 +310,7 @@ private func readAudio(_ url: URL) throws -> (AVAudioFile, [[Float]]) {
 @Test func normalizedSpeechLandsOnTargetLevel() throws {
     let folder = try temporaryFolder()
     defer { try? FileManager.default.removeItem(at: folder) }
-    let input = folder.appendingPathComponent("bursts.wav")
+    let input = folder.appending(path: "bursts.wav")
     try makeAudio(input, seconds: 40) { frame, _ in
         let t = Double(frame) / 48000
         let syllable = t.truncatingRemainder(dividingBy: 0.23)

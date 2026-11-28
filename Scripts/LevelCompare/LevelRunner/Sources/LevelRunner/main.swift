@@ -15,8 +15,8 @@ func runMain() throws {
     s.outputFormat = .aiff
     let start = Date()
     let r = try AudioProcessor.process(
-        input: URL(fileURLWithPath: args[1]),
-        outputDirectory: URL(fileURLWithPath: args[2]),
+        input: URL(filePath: args[1]),
+        outputDirectory: URL(filePath: args[2]),
         settings: s)
     print("output:", r.outputURL.path, "seconds:", Date().timeIntervalSince(start))
 }

@@ -10,11 +10,11 @@ public enum AudioProcessor {
     ) throws -> ProcessingResult {
         if settings.mode == .levelAndTrim { try settings.silence.validate() }
         try Task.checkCancellation()
-        let workspace = FileManager.default.temporaryDirectory.appendingPathComponent("LevelTrim-\(UUID().uuidString)")
+        let workspace = FileManager.default.temporaryDirectory.appending(path: "LevelTrim-\(UUID().uuidString)", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: workspace, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: workspace) }
-        let preparedURL = workspace.appendingPathComponent("prepared.caf")
-        let leveledURL = workspace.appendingPathComponent("leveled.caf")
+        let preparedURL = workspace.appending(path: "prepared.caf")
+        let leveledURL = workspace.appending(path: "leveled.caf")
         let source: AVAudioFile
         do { source = try reader(input) }
         catch { throw ProcessingError.unsupported("macOS could not decode \(input.lastPathComponent): \(error.localizedDescription)") }
@@ -53,6 +53,8 @@ public enum AudioProcessor {
                 try prepared.write(from: buffer)
                 if bins.count % 20 == 0 { progress(0.25 * Double(source.framePosition) / Double(frames), "Analyzing levels") }
             }
+            prepared.close()
+            source.close()
         }
         progress(0.27, "Calculating level adjustments")
         let curve = try Leveling.curve(for: bins) { try Task.checkCancellation() }
@@ -78,6 +80,8 @@ public enum AudioProcessor {
                 index += 1
                 if index % 20 == 0 { progress(0.32 + 0.35 * Double(prepared.framePosition) / Double(frames), "Leveling") }
             }
+            prepared.close()
+            leveled.close()
         }
         let cuts = detector?.finish() ?? []
         let outputFrames = frames - cuts.reduce(0) { $0 + $1.count64 }
@@ -86,7 +90,7 @@ public enum AudioProcessor {
         guard outputFrames > 0 else {
             throw ProcessingError.invalidSettings("These silence settings remove the entire recording. Set ‘Truncate to’ above zero.")
         }
-        let temporaryOutput = outputDirectory.appendingPathComponent(".LevelTrim-\(UUID().uuidString).\(settings.outputFormat.fileExtension)")
+        let temporaryOutput = outputDirectory.appending(path: ".LevelTrim-\(UUID().uuidString).\(settings.outputFormat.fileExtension)")
         defer { try? FileManager.default.removeItem(at: temporaryOutput) }
         progress(0.7, cuts.isEmpty ? "Exporting" : "Truncating silence and exporting")
         do {
@@ -94,17 +98,19 @@ public enum AudioProcessor {
                                         settings: outputSettings(settings.outputFormat, format: format),
                                         commonFormat: .pcmFormatFloat32, interleaved: false)
             try export(leveledURL, to: output, cuts: cuts, total: frames, progress: progress)
+            output.close()
         }
         let validation = try reader(temporaryOutput)
         guard validation.length == outputFrames, validation.processingFormat.channelCount == format.channelCount,
               validation.processingFormat.sampleRate == rate else { throw ProcessingError.outputValidation }
+        validation.close()
         try Task.checkCancellation()
         let suffix = settings.mode == .level ? "_leveled" : "_leveled_trimmed"
         let stem = input.deletingPathExtension().lastPathComponent + suffix
         var number = 1
         var outputURL: URL
         while true {
-            outputURL = outputDirectory.appendingPathComponent(stem + (number == 1 ? "" : "_\(number)") + "." + settings.outputFormat.fileExtension)
+            outputURL = outputDirectory.appending(path: stem + (number == 1 ? "" : "_\(number)") + "." + settings.outputFormat.fileExtension)
             do { try FileManager.default.moveItem(at: temporaryOutput, to: outputURL); break }
             catch {
                 guard FileManager.default.fileExists(atPath: outputURL.path) else { throw error }
@@ -149,6 +155,7 @@ public enum AudioProcessor {
     private static func export(_ url: URL, to output: AVAudioFile, cuts: [Range<Int64>], total: Int64,
                                progress: @Sendable (Double, String) -> Void) throws {
         let file = try reader(url)
+        defer { file.close() }
         let format = file.processingFormat
         guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 16384) else { throw ProcessingError.invalidAudio }
         var written: Int64 = 0
