@@ -1,0 +1,24 @@
+.DS_Store
+.build/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.statusque/
+
+# Reference material that is not ours to redistribute (Levelator binaries and
+# archives, the Internet Archive mirror, a third-party wrapper, Audacity source)
+audacity-master/
+audacity-master.zip
+Reference-Source/
+Levelator-1.3.0-Python2.5/
+Levelator-1.3.0-Python2.5.tar.bz2
+LevelatorMP4-main/
+LevelatorMP4-main.zip
+conversationsnetwork_org-levelator/
+conversationsnetwork_org-levelator.zip
+
+# Large generated probe audio: regenerate inputs with
+# Fixtures/Tools/make_levelator_probes.py; Levelator outputs stay local for now
+Fixtures/LevelatorProbe/inputs/*.wav
+Fixtures/LevelatorProbe/levelator_output/*.wav

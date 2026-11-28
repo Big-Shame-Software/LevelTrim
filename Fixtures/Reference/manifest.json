@@ -1,0 +1,447 @@
+{
+  "generator": "Fixtures/Tools/make_fixtures.py",
+  "files": [
+    {
+      "file": "01_basic_mono_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 408000,
+      "segments": [
+        {
+          "kind": "tone",
+          "start": 0,
+          "frames": 48000
+        },
+        {
+          "kind": "noise",
+          "start": 48000,
+          "frames": 14400
+        },
+        {
+          "kind": "tone",
+          "start": 62400,
+          "frames": 48000
+        },
+        {
+          "kind": "noise",
+          "start": 110400,
+          "frames": 134400
+        },
+        {
+          "kind": "tone",
+          "start": 244800,
+          "frames": 48000
+        },
+        {
+          "kind": "noise",
+          "start": 292800,
+          "frames": 67200
+        },
+        {
+          "kind": "tone",
+          "start": 360000,
+          "frames": 48000
+        }
+      ]
+    },
+    {
+      "file": "02_basic_stereo_48k.wav",
+      "sampleRate": 48000,
+      "channels": 2,
+      "frames": 408000,
+      "segments": [
+        {
+          "kind": "tone",
+          "start": 0,
+          "frames": 48000
+        },
+        {
+          "kind": "noise",
+          "start": 48000,
+          "frames": 14400
+        },
+        {
+          "kind": "tone",
+          "start": 62400,
+          "frames": 48000
+        },
+        {
+          "kind": "noise",
+          "start": 110400,
+          "frames": 134400
+        },
+        {
+          "kind": "tone",
+          "start": 244800,
+          "frames": 48000
+        },
+        {
+          "kind": "noise",
+          "start": 292800,
+          "frames": 67200
+        },
+        {
+          "kind": "tone",
+          "start": 360000,
+          "frames": 48000
+        }
+      ]
+    },
+    {
+      "file": "03_min_boundary_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 244800,
+      "segments": [
+        {
+          "kind": "loud",
+          "start": 0,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 4800,
+          "frames": 42720
+        },
+        {
+          "kind": "loud",
+          "start": 47520,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 52320,
+          "frames": 43199
+        },
+        {
+          "kind": "loud",
+          "start": 95519,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 100319,
+          "frames": 43200
+        },
+        {
+          "kind": "loud",
+          "start": 143519,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 148319,
+          "frames": 43201
+        },
+        {
+          "kind": "loud",
+          "start": 191520,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 196320,
+          "frames": 43680
+        },
+        {
+          "kind": "loud",
+          "start": 240000,
+          "frames": 4800
+        }
+      ]
+    },
+    {
+      "file": "04_edges_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 384000,
+      "segments": [
+        {
+          "kind": "noise",
+          "start": 0,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 96000,
+          "frames": 48000
+        },
+        {
+          "kind": "noise",
+          "start": 144000,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 240000,
+          "frames": 48000
+        },
+        {
+          "kind": "noise",
+          "start": 288000,
+          "frames": 96000
+        }
+      ]
+    },
+    {
+      "file": "05a_all_silent_noise_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 144000,
+      "segments": [
+        {
+          "kind": "noise",
+          "start": 0,
+          "frames": 144000
+        }
+      ]
+    },
+    {
+      "file": "05b_all_silent_zero_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 144000,
+      "segments": [
+        {
+          "kind": "zero",
+          "start": 0,
+          "frames": 144000
+        }
+      ]
+    },
+    {
+      "file": "06_threshold_edge_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 307200,
+      "segments": [
+        {
+          "kind": "loud",
+          "start": 0,
+          "frames": 4800
+        },
+        {
+          "kind": "level:3276",
+          "start": 4800,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 100800,
+          "frames": 4800
+        },
+        {
+          "kind": "level:3277",
+          "start": 105600,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 201600,
+          "frames": 4800
+        },
+        {
+          "kind": "level:3200",
+          "start": 206400,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 302400,
+          "frames": 4800
+        }
+      ]
+    },
+    {
+      "file": "07_stereo_asymmetric_48k.wav",
+      "sampleRate": 48000,
+      "channels": 2,
+      "frames": 489600,
+      "segments": [
+        {
+          "kind": "tone",
+          "start": 0,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 4800,
+          "frames": 96000
+        },
+        {
+          "kind": "toneL",
+          "start": 100800,
+          "frames": 96000
+        },
+        {
+          "kind": "noise",
+          "start": 196800,
+          "frames": 96000
+        },
+        {
+          "kind": "toneR",
+          "start": 292800,
+          "frames": 96000
+        },
+        {
+          "kind": "noise",
+          "start": 388800,
+          "frames": 96000
+        },
+        {
+          "kind": "tone",
+          "start": 484800,
+          "frames": 4800
+        }
+      ]
+    },
+    {
+      "file": "08_basic_mono_44k1.wav",
+      "sampleRate": 44100,
+      "channels": 1,
+      "frames": 308700,
+      "segments": [
+        {
+          "kind": "tone",
+          "start": 0,
+          "frames": 44100
+        },
+        {
+          "kind": "noise",
+          "start": 44100,
+          "frames": 44100
+        },
+        {
+          "kind": "tone",
+          "start": 88200,
+          "frames": 44100
+        },
+        {
+          "kind": "noise",
+          "start": 132300,
+          "frames": 132300
+        },
+        {
+          "kind": "tone",
+          "start": 264600,
+          "frames": 44100
+        }
+      ]
+    },
+    {
+      "file": "09_short_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 67200,
+      "segments": [
+        {
+          "kind": "tone",
+          "start": 0,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 4800,
+          "frames": 57600
+        },
+        {
+          "kind": "tone",
+          "start": 62400,
+          "frames": 4800
+        }
+      ]
+    },
+    {
+      "file": "10a_start_47frames_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 100847,
+      "segments": [
+        {
+          "kind": "loud",
+          "start": 0,
+          "frames": 47
+        },
+        {
+          "kind": "noise",
+          "start": 47,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 96047,
+          "frames": 4800
+        }
+      ]
+    },
+    {
+      "file": "10b_start_49frames_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 100849,
+      "segments": [
+        {
+          "kind": "loud",
+          "start": 0,
+          "frames": 49
+        },
+        {
+          "kind": "noise",
+          "start": 49,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 96049,
+          "frames": 4800
+        }
+      ]
+    },
+    {
+      "file": "10c_end_47frames_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 100847,
+      "segments": [
+        {
+          "kind": "loud",
+          "start": 0,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 4800,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 100800,
+          "frames": 47
+        }
+      ]
+    },
+    {
+      "file": "10d_end_49frames_48k.wav",
+      "sampleRate": 48000,
+      "channels": 1,
+      "frames": 100849,
+      "segments": [
+        {
+          "kind": "loud",
+          "start": 0,
+          "frames": 4800
+        },
+        {
+          "kind": "noise",
+          "start": 4800,
+          "frames": 96000
+        },
+        {
+          "kind": "loud",
+          "start": 100800,
+          "frames": 49
+        }
+      ]
+    }
+  ]
+}
