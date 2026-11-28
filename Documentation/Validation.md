@@ -19,6 +19,10 @@ Opened the packaged app and inspected the main window and Settings. Both modes a
 
 Used a disposable copy of the all-silent reference input in `/tmp/LevelTrim-UI` through the native file chooser. Combined mode reported `3.0 s → 0.5 s`, one shortened pause. Cleared and reimported the same original; Just level reported `3.0 s → 3.0 s`. Returned the app to an empty queue with combined mode selected. No user recordings were used.
 
+Opening several files at once (2026-11-28, version 0.1.1): `open -a` with three files at launch, then two more while running, added all five to the queue in one window, and all five were processed. In 0.1.0 only the first file of each Open With reached the queue.
+
+Adding files during a run (0.1.1): with a 56-minute MP3 processing, two files opened 1.5 s into the run were processed in the same run, after it, with no second Process (repeated once with one file). Cancel during a run with queued additions was not exercised by hand, because the SwiftUI buttons aren't reachable through System Events here; the cancel path itself is unchanged from 0.1.0.
+
 ## Level and truncate silence vs Levelator + Audacity — 2026-11-28
 
 Two inputs, both 48 kHz stereo 24-bit. The first is a 94 s synthetic speech sample from `Fixtures/Tools/make_truncate_sample.py`, which has a known segment list. The second is a 3-minute excerpt of a real recording, picked for its many pauses. The owner ran each input through Levelator 3.0.5, then Audacity 3.7.8 Truncate Silence (−20 dB, 0.9 s, truncate to 0.5 s, tracks not independent), and separately through LevelTrim's "Level and truncate silence" with default settings. Silences were measured as runs where every channel stays below −20 dBFS.

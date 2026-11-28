@@ -157,6 +157,16 @@ Source: Documentation/AudioFormats.md; Documentation/Validation.md; CHANGELOG.md
 A bss-docs user guide (Quick Start and the other standard pages) that goes beyond the README.
 Source: README.md
 
+## [bug] multi-open: Open With several files adds only the first {status: done, severity: major, area: interface, opened: 2026-11-28, closed: 2026-11-28}
+Selecting several audio files in Finder and choosing Open With (or `open -a` with several files) queued only the first. SwiftUI's onOpenURL received a single URL.
+Done: the app delegate now owns the model and handles application(_:open:), which receives every URL; verified with three files at launch and two while running (Validation.md). Fixed in 0.1.1.
+Source: found while taking the Reddit screenshot, 2026-11-28
+
+## [bug] queue-while-busy: Files added during a run are silently ignored {status: done, severity: minor, area: interface, opened: 2026-11-28, closed: 2026-11-28}
+Dropping, opening or adding files while LevelTrim was processing did nothing and said nothing.
+Done: add() accepts files at any time; the run walks the queue by job ID and picks up additions, using the run's settings snapshot; Add files… shows during a run; Clear stays hidden until it ends. Verified twice with a long MP3 (Validation.md). Cancel with queued additions not exercised by hand. Fixed in 0.1.1.
+Source: noticed while fixing multi-open, 2026-11-28
+
 ## Release checklist (0.1.0)
 
 Seeded 2026-11-28 from the bss-release checklist. The `rel-*` entries below are tagged `release`. There are no bug entries, so no blocker or major bug is open.

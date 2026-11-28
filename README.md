@@ -20,7 +20,7 @@ LevelTrim is inspired by The Levelator, a free tool that made conversations soun
 - Saves a new file next to the original, or in a folder you choose. The name is the original's name plus `_leveled` (**Just level**) or `_leveled_trimmed` (**Level and truncate silence**), with a number added if that name is already taken.
 - Truncates silence in a way that behaves like Audacity's Truncate Silence. The settings are **Threshold (dB)** (default −20, allowed −80 to −20), **Minimum silence (seconds)** (default 0.9), **Truncate to (seconds)** (default 0.5), and switches for **Beginning**, **Middle** and **End** (all on by default). A stretch counts as silent only when every channel is below the threshold, so stereo stays in sync. **Restore defaults** resets them.
 - Remembers your mode, export format and silence settings.
-- Queues several files and processes them one after another. **Cancel** stops the run and leaves no partial file behind.
+- Queues several files and processes them one after another. Files you add during a run join the end of the queue and use the settings the run started with. **Cancel** stops the run and leaves no partial file behind.
 - Checks each exported file by reopening it and comparing its length, sample rate and channel count before keeping it.
 
 ## What it doesn't do yet

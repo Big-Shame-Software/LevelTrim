@@ -2,6 +2,17 @@
 
 All notable changes to LevelTrim are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and LevelTrim uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-11-28
+
+Found while taking a screenshot for the announcement, which is at least an efficient use of an announcement.
+
+### Fixed
+- Opening several files at once with Finder's Open With now adds all of them to the queue. Before, only the first was added.
+- Files dropped, added or opened while LevelTrim is processing now join the end of the queue and are processed in the same run, with the settings the run started with. Before, they were silently ignored. **Add files…** stays available during a run.
+
+### Known issues
+- The known issues listed for 0.1.0 still apply.
+
 ## [0.1.0] - 2026-11-28
 
 The first version we're willing to show anyone, source only. The list of known issues is there so you don't have to find the rest yourself.

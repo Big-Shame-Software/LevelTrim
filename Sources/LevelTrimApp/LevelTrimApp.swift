@@ -4,12 +4,11 @@ import LevelTrimCore
 
 @main
 struct LevelTrimApp: App {
-    @State private var model = AppModel()
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    private var model: AppModel { delegate.model }
     var body: some Scene {
         WindowGroup {
             MainView(model: model)
-                .onOpenURL { model.add([$0]) }
         }
         .defaultSize(width: 600, height: 480)
         .commands { AboutCommand() }
@@ -21,7 +20,17 @@ struct LevelTrimApp: App {
     }
 }
 
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// Owned here so files opened from Finder, the Dock or `open` reach the queue even before
+    /// the window exists. macOS delivers every file of one Open With in a single call;
+    /// SwiftUI's onOpenURL passed on only the first of them.
+    let model = AppModel()
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        model.add(urls)
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
@@ -55,8 +64,9 @@ final class AppModel {
             .flatMap { try? JSONDecoder().decode(ProcessingSettings.self, from: $0) } ?? ProcessingSettings()
     }
 
+    /// Adds files to the queue. During a run they join the end of the queue and are processed in
+    /// the same run, with the settings the run started with.
     func add(_ urls: [URL]) {
-        guard !busy else { return }
         for url in urls where url.isFileURL && !jobs.contains(where: { $0.input == url }) {
             jobs.append(Job(input: url))
         }
@@ -86,12 +96,15 @@ final class AppModel {
         let snapshot = settings
         let destination = outputDirectory
         runner = Task { [self] in
-            for index in jobs.indices where jobs[index].result == nil {
-                if Task.isCancelled { break }
-                let input = jobs[index].input
-                let id = jobs[index].id
-                jobs[index].failed = false
-                jobs[index].status = "Processing"
+            // Walk the queue by job ID, so files added during the run are picked up too.
+            // Each unfinished job is tried once per run; a failed one waits for the next Process.
+            var attempted = Set<UUID>()
+            while !Task.isCancelled,
+                  let job = jobs.first(where: { $0.result == nil && !attempted.contains($0.id) }) {
+                let id = job.id, input = job.input
+                attempted.insert(id)
+                update(id) { $0.failed = false; $0.status = "Processing" }
+                progress = 0
                 let task = Task.detached(priority: .userInitiated) {
                     let scopedInput = input.startAccessingSecurityScopedResource()
                     let folder = destination ?? input.deletingLastPathComponent()
@@ -102,8 +115,8 @@ final class AppModel {
                     }
                     return try AudioProcessor.process(input: input, outputDirectory: folder, settings: snapshot) { fraction, message in
                         Task { @MainActor [weak self] in
-                            guard let self, self.busy, self.jobs.indices.contains(index), self.jobs[index].id == id,
-                                  self.jobs[index].status == "Processing" else { return }
+                            guard let self, self.busy,
+                                  self.jobs.first(where: { $0.id == id })?.status == "Processing" else { return }
                             self.progress = fraction
                             self.stage = message
                         }
@@ -112,14 +125,15 @@ final class AppModel {
                 worker = task
                 do {
                     let result = try await task.value
-                    jobs[index].result = result
-                    jobs[index].status = result.shortenedPauses == 0 ? "Finished" : "Finished · \(result.shortenedPauses) pauses shortened"
+                    update(id) {
+                        $0.result = result
+                        $0.status = result.shortenedPauses == 0 ? "Finished" : "Finished · \(result.shortenedPauses) pauses shortened"
+                    }
                 } catch is CancellationError {
-                    jobs[index].status = "Canceled"
+                    update(id) { $0.status = "Canceled" }
                     break
                 } catch {
-                    jobs[index].status = error.localizedDescription
-                    jobs[index].failed = true
+                    update(id) { $0.status = error.localizedDescription; $0.failed = true }
                 }
             }
             worker = nil
@@ -127,6 +141,10 @@ final class AppModel {
             stage = Task.isCancelled ? "Canceled" : "Finished"
             runner = nil
         }
+    }
+
+    private func update(_ id: UUID, _ change: (inout Job) -> Void) {
+        if let index = jobs.firstIndex(where: { $0.id == id }) { change(&jobs[index]) }
     }
 
     func cancel() { runner?.cancel(); worker?.cancel(); stage = "Canceling…" }
@@ -193,7 +211,12 @@ struct MainView: View {
             }
             if model.busy {
                 ProgressView(value: model.progress)
-                HStack { Text(model.stage).font(.caption); Spacer(); Button("Cancel", action: model.cancel) }
+                HStack {
+                    Text(model.stage).font(.caption)
+                    Spacer()
+                    Button("Add files…", action: model.chooseFiles)
+                    Button("Cancel", action: model.cancel)
+                }
             } else {
                 HStack {
                     Button("Add files…", action: model.chooseFiles)
@@ -210,7 +233,6 @@ struct MainView: View {
         }
         .padding(24).frame(minWidth: 560, minHeight: 440)
         .dropDestination(for: URL.self) { urls, _ in
-            guard !model.busy else { return false }
             model.add(urls)
             return !urls.isEmpty
         } isTargeted: { targeted = $0 }
