@@ -19,6 +19,24 @@ Opened the packaged app and inspected the main window and Settings. Both modes a
 
 Used a disposable copy of the all-silent reference input in `/tmp/LevelTrim-UI` through the native file chooser. Combined mode reported `3.0 s → 0.5 s`, one shortened pause. Cleared and reimported the same original; Just level reported `3.0 s → 3.0 s`. Returned the app to an empty queue with combined mode selected. No user recordings were used.
 
+## Level and truncate silence vs Levelator + Audacity — 2026-11-28
+
+Two inputs, both 48 kHz stereo 24-bit. The first is a 94 s synthetic speech sample from `Fixtures/Tools/make_truncate_sample.py`, which has a known segment list. The second is a 3-minute excerpt of a real recording, picked for its many pauses. The owner ran each input through Levelator 3.0.5, then Audacity 3.7.8 Truncate Silence (−20 dB, 0.9 s, truncate to 0.5 s, tracks not independent), and separately through LevelTrim's "Level and truncate silence" with default settings. Silences were measured as runs where every channel stays below −20 dBFS.
+
+| | Synthetic sample | Real excerpt |
+|---|---:|---:|
+| Input length | 94.097 s | 180.000 s |
+| Levelator + Audacity | 71.442 s | 98.478 s |
+| LevelTrim | 71.470 s | 98.419 s |
+| Pauses cut (Levelator + Audacity / LevelTrim) | 12 / 12 | 40 / 40 |
+| Same pauses cut | all 12 | all 40 |
+| Pause edge difference, median / max | 0 / 15 ms | 0 / 24 ms |
+| Gated level, dBFS | −18.00 / −18.07 | −18.02 / −18.08 |
+
+- Each tool's output length equals its own leveled length minus (pause − 0.5 s) for every pause of 0.9 s or more, to the millisecond. LevelTrim's truncation rule therefore matches Audacity's. The 28 ms and 58 ms length differences come from the slightly different leveling, which moves where speech crosses −20 dB by a few milliseconds.
+- On the synthetic sample, both tools kept the 0.3, 0.6 and 0.85 s pauses of the loud speaker and cut every pause of 0.95 s or more, the silences at both ends, and both halves of a long pause split by a cough. Both also cut the quiet speaker's 0.85 s pause: its word endings fall below −20 dB, so the measured silence is 0.94 s. That is the effect of the −20 dB threshold, not a difference between the tools.
+- The owner exported Audacity's results as 16-bit WAV instead of 32-bit float. That doesn't affect the timing or level comparison.
+
 ## Not yet verified
 
-Exact agreement with Levelator or Audacity reference outputs; listening quality on real voices; long-recording performance; MP3/Opus import in this app; metadata/artwork; multi-stream containers; every supported macOS version; and all codec/sample-rate/channel-count combinations. The UI file chooser was exercised; drag/drop, Dock opening, and Finder reveal still need direct interaction checks.
+Sample-exact agreement with Levelator or Audacity outputs (see the comparisons above and in HistoricalEngineComparison.md); listening by more than one listener (one blind A/B test is in HistoricalEngineComparison.md); long-recording performance; MP3/Opus import in this app; metadata/artwork; multi-stream containers; every supported macOS version; and all codec/sample-rate/channel-count combinations. The UI file chooser was exercised; drag/drop, Dock opening, and Finder reveal still need direct interaction checks.
