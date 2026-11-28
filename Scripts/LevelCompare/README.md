@@ -10,7 +10,7 @@ Measures how closely a LevelTrim leveling run matches a reference output
 - `compare.swift` - the comparison tool (`compare <SRC> <REF> <CANDIDATE>`). Prints the metrics below.
 - `LevelRunner/` - a small Swift package that depends on the repo package by relative path.
   It runs `AudioProcessor` in Just level mode with AIFF output and prints
-  `output: <path> seconds: <t>`.
+  `output: <path> seconds: <t> pauses: <n>`. Pass `trim` as a third argument for Level and truncate silence with default settings.
 - `measure_probe.py` - standard-library Python. Prints voiced RMS per section and the
   loud-quiet gap for one input/output pair, using the sections from `Fixtures/LevelatorProbe`.
 

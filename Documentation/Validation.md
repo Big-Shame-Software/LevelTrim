@@ -37,6 +37,24 @@ Two inputs, both 48 kHz stereo 24-bit. The first is a 94 s synthetic speech samp
 - On the synthetic sample, both tools kept the 0.3, 0.6 and 0.85 s pauses of the loud speaker and cut every pause of 0.95 s or more, the silences at both ends, and both halves of a long pause split by a cough. Both also cut the quiet speaker's 0.85 s pause: its word endings fall below −20 dB, so the measured silence is 0.94 s. That is the effect of the −20 dB threshold, not a difference between the tools.
 - The owner exported Audacity's results as 16-bit WAV instead of 32-bit float. That doesn't affect the timing or level comparison.
 
+## Real MP3 input — 2026-11-28
+
+Two MP3 files outside the repository, processed with the comparison runner (Just level, then Level and truncate silence, default settings):
+
+| | 56-minute file | 31-minute file |
+|---|---:|---:|
+| Format | stereo, 44.1 kHz, 62 kbps | stereo, 48 kHz, 320 kbps |
+| Output frames = decoded frames | 148,232,914 = 148,232,914 | 88,547,328 = 88,547,328 |
+| Processing time, each mode | about 6.5 s | about 4.1 s |
+| Peak memory | about 26 MB | about 22 MB |
+| 10-s window loudness spread, before → after | 2.54 → 0.72 dB | 0.58 → 0.35 dB |
+| Gated level, before → after | −23.1 → −18.3 dBFS | −29.1 → −18.0 dBFS |
+| Output peak | −1.00 dBFS | −1.00 dBFS |
+| Pauses truncated | 444 (56:01 → 48:19) | 100 (30:45 → 29:39) |
+| Pauses of 0.9 s or more left | 0 | 0 |
+
+There is no Levelator reference for these files, since Levelator doesn't read MP3. This shows that decoding, gapless length handling, leveling and truncation work on real MP3 input. It doesn't show agreement with another tool.
+
 ## Not yet verified
 
-Sample-exact agreement with Levelator or Audacity outputs (see the comparisons above and in HistoricalEngineComparison.md); listening by more than one listener (one blind A/B test is in HistoricalEngineComparison.md); long-recording performance; MP3/Opus import in this app; metadata/artwork; multi-stream containers; every supported macOS version; and all codec/sample-rate/channel-count combinations. The UI file chooser was exercised; drag/drop, Dock opening, and Finder reveal still need direct interaction checks.
+Sample-exact agreement with Levelator or Audacity outputs (see the comparisons above and in HistoricalEngineComparison.md); listening by more than one listener (one blind A/B test is in HistoricalEngineComparison.md); Opus import in this app; metadata/artwork; multi-stream containers; every supported macOS version; and all codec/sample-rate/channel-count combinations. The UI file chooser was exercised; drag/drop, Dock opening, and Finder reveal still need direct interaction checks.

@@ -12,7 +12,12 @@ struct LevelTrimApp: App {
                 .onOpenURL { model.add([$0]) }
         }
         .defaultSize(width: 600, height: 480)
+        .commands { AboutCommand() }
         Settings { PreferencesView(model: model) }
+        Window("About LevelTrim", id: "about") { AboutView() }
+            .windowResizability(.contentSize)
+            .windowStyle(.hiddenTitleBar)
+            .restorationBehavior(.disabled)
     }
 }
 
@@ -148,7 +153,7 @@ struct MainView: View {
             if model.jobs.isEmpty {
                 Button(action: model.chooseFiles) {
                     VStack(spacing: 12) {
-                        Image(systemName: "waveform.badge.plus").font(.system(size: 36))
+                        PixelDisk(size: 96)
                         Text("Drop audio here").font(.headline)
                         Text("or click to choose files").foregroundStyle(.secondary)
                     }

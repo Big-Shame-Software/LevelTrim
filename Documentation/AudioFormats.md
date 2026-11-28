@@ -12,6 +12,8 @@ results with `AVAudioFile` (decode test). MP3 and Opus files for the decode
 test came from FFmpeg. Short synthetic tone only: this shows the format opens,
 not that every real-world file will.
 
+On 2026-11-28 the app's engine processed two real MP3 files in both modes. One was 56 minutes, stereo, 44.1 kHz, 62 kbps; the other 31 minutes, stereo, 48 kHz, 320 kbps. Both outputs kept the sample rate and exactly the decoded frame count. The encoder's priming and padding (576 + 1,262 frames on the first file) are skipped by the decoder, as they should be. See Validation.md.
+
 | Format | Decode (AVAudioFile) | Encode (afconvert) | Notes |
 |---|---|---|---|
 | WAV 16-bit | Yes | Yes | |

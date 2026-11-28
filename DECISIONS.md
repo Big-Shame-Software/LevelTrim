@@ -24,7 +24,7 @@ Made by: lead (Opus), audit by independent-reviewer (Sonnet), measurement harnes
 
 Date: 2026-11-27
 Status: Implemented
-Approval: Agent-selected, not user-approved
+Approval: User-approved 2026-11-28 (agent-selected originally)
 Made by: lead (Opus)
 
 **Decision.** The −44 dB floor that decides which bins count toward the −18 dB target is measured relative to the peak of the leveled signal, not as absolute dBFS. The extra `reference × 0.01` floor is dropped.
@@ -83,7 +83,7 @@ Made by: lead (Opus), reviewed by independent-reviewer (Sonnet)
 
 Date: 2026-11-28
 Status: Implemented
-Approval: User asked for a careful first commit; the specific choices agent-selected, not user-approved
+Approval: User-approved 2026-11-28 (agent-selected originally, during the first commit)
 Made by: lead (Opus)
 
 **Decision.**
@@ -113,3 +113,24 @@ Made by: user
 **Consequences.** The app no longer runs on macOS 14–26. Building it needs the macOS 27 SDK (Xcode 27).
 
 **Verified.** Clean debug build with tests, no warnings, on Xcode 27.2 / Swift 6.4.2. 14 tests pass. The comparison runner builds.
+
+## D-0007 — Release 0.1.0 packaging and brand
+
+Date: 2026-11-28
+Status: Implemented
+Approval: Shelf user-approved; version number and packaging agent-selected, not user-approved
+Made by: user (shelf), lead (Opus) (the rest)
+
+**Decision.**
+1. The first public version is 0.1.0, build 1: public but explicitly unstable (bss-version rule for `0.y.z`).
+2. LevelTrim is filed under Music and Audio Production, in the Media brand family. Its hero object is a record with a rainbow-striped label, so it stays distinct from Phantasie's cassette in the same family.
+3. The app icon is an Icon Composer file (`Packaging/LevelTrim.icon`, with the layer drawn by `Scripts/make-icon.swift`). `Scripts/build-app.sh` compiles it with `xcrun actool`, so the project stays SwiftPM-only, with no Xcode project.
+4. `Scripts/build-app.sh` takes an optional output folder for neutral-path release builds, and strips local symbols.
+
+**Why.** Brand and versioning rules for a first release; keep the build simple.
+
+**Alternatives.** Version 1.0.0, rejected because only two recordings and one listener stand behind it. An XcodeGen project like Phantasie's, rejected as unneeded for a single SwiftPM app target.
+
+**Consequences.** Building the app needs Xcode 27's `actool` (part of the Xcode install).
+
+**Verified.** Neutral-path build in `/Users/Shared/bss-release`: `bss-check.sh --app` is clean (bundle ID, N©! line, ad hoc with no team, no identity strings). Icon present in the bundle; About window and empty state captured on screen; 14 tests pass.
