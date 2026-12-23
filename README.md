@@ -77,6 +77,8 @@ LevelTrim uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Chang
 
 Please open an issue on this repository. The most useful report is a recording where LevelTrim's leveling sounds clearly different from Levelator's: tell us the time stamp, the settings you used, and your macOS version. If a file fails, say its format and paste the message shown under its name. We don't take pull requests, so an issue is the way in.
 
+Giving money is optional and unlocks nothing. If you'd like to anyway, the Bitcoin address is under **Support** on the [Big Shame Software profile](https://github.com/Big-Shame-Software).
+
 ## Credits and thanks
 
 - The leveling is an independent Swift implementation, informed by study of The Levelator, a free tool by The Conversations Network that has been discontinued, and by measuring its output. No Levelator code is included.
